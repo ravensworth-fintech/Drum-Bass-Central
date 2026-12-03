@@ -26,14 +26,14 @@ export default function AwardsForm() {
   }
 
   if (done) return (
-    <div className="max-w-xl">
+    <div className="mx-auto max-w-3xl">
       <h1 className="text-2xl font-black uppercase sm:text-3xl">Entry received</h1>
       <p className="mt-3 text-sm text-white/70">Thanks for voting in the DropTheFire Music Awards {AWARDS_YEAR}. Only 1 submission per email, so you are all set.</p>
     </div>
   );
 
   return (
-    <div className="max-w-xl">
+    <div className="mx-auto max-w-3xl">
       <img src="/awards-banner.png" alt="DropTheFire Music Awards" className="w-full" />
       <p className="mt-3 text-xs font-bold uppercase tracking-widest text-[#d12626]">DropTheFire {AWARDS_YEAR}</p>
       <p className="mt-3 text-sm text-white/70">
