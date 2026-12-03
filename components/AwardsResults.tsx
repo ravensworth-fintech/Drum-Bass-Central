@@ -50,22 +50,23 @@ export default function AwardsResults() {
   }
 
   if (!ready) return <p className="text-sm text-white/50">Loading…</p>;
-  if (!admin) return <p className="text-sm text-white/70">Admins only. <Link href="/login?next=/awards/results" className="text-[#c6ff00] underline">Sign in</Link></p>;
+  if (!admin) return <p className="text-sm text-white/70">Admins only. <Link href="/login?next=/awards/results" className="text-[#d12626] underline">Sign in</Link></p>;
 
   const tabBtn = (k: "tally" | "all", label: string) => (
-    <button onClick={() => setTab(k)} className={`px-3 py-1.5 text-xs uppercase tracking-widest ${tab === k ? "bg-[#c6ff00] font-bold text-black" : "border border-white/20 text-white/70"}`}>{label}</button>
+    <button onClick={() => setTab(k)} className={`px-3 py-1.5 text-xs uppercase tracking-widest ${tab === k ? "bg-[#d12626] font-bold text-black" : "border border-white/20 text-white/70"}`}>{label}</button>
   );
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black uppercase sm:text-3xl">Awards results {AWARDS_YEAR}</h1>
+          <img src="/awards-banner.png" alt="DropTheFire Music Awards" className="mb-3 w-full max-w-md" />
+          <h1 className="text-2xl font-black uppercase sm:text-3xl">Results {AWARDS_YEAR}</h1>
           <p className="mt-1 text-xs text-white/50">{rows ? `${rows.length} submission${rows.length === 1 ? "" : "s"}` : "Loading…"}</p>
         </div>
         <div className="flex gap-2">
           <Link href="/dashboard" className="border border-white/20 px-3 py-1.5 text-xs uppercase tracking-widest text-white/70 hover:text-white">Dashboard</Link>
-          <button onClick={downloadCsv} disabled={!rows?.length} className="border border-[#c6ff00] px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#c6ff00] hover:bg-[#c6ff00] hover:text-black disabled:opacity-40">Download CSV</button>
+          <button onClick={downloadCsv} disabled={!rows?.length} className="border border-[#d12626] px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#d12626] hover:bg-[#d12626] hover:text-black disabled:opacity-40">Download CSV</button>
         </div>
       </div>
       {err && <p className="text-sm text-red-400">{err}</p>}
@@ -76,7 +77,7 @@ export default function AwardsResults() {
             <div className="grid gap-4 sm:grid-cols-2">
               {tallies.map(({ q, t }) => (
                 <section key={q.key} className="border border-white/10 p-4">
-                  <h2 className="text-xs font-bold uppercase tracking-widest text-white/60">{q.label} <span className="text-[#c6ff00]">{q.code}</span></h2>
+                  <h2 className="text-xs font-bold uppercase tracking-widest text-white/60">{q.label} <span className="text-[#d12626]">{q.code}</span></h2>
                   {t.length === 0 ? <p className="mt-3 text-xs text-white/40">No answers yet.</p> : (
                     <ol className="mt-3 space-y-1 text-sm">
                       {t.map((x) => <li key={x.label} className="flex justify-between gap-3"><span className="truncate">{x.label}</span><span className="text-white/50">{x.n}</span></li>)}

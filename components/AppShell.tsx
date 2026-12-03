@@ -17,7 +17,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className={mobile
         ? "sticky top-0 z-40 flex items-center border-b border-white/10 bg-[#0b0b0c] px-4 pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))]"
         : "flex items-center gap-6 border-b border-white/10 px-6 py-4"}>
-        <Link href="/" className={`font-black uppercase tracking-widest text-[#c6ff00] ${mobile ? "text-sm" : ""}`}>DropTheFire</Link>
+        <Link href="/" className={`font-black uppercase tracking-widest ${path.startsWith("/awards") ? "text-[#d12626]" : "text-[#c6ff00]"} ${mobile ? "text-sm" : ""}`}>DropTheFire</Link>
         {!mobile && nav.map(([href, label]) => (
           <Link key={href} href={href} className="text-sm uppercase tracking-widest text-white/70 hover:text-white">{label}</Link>
         ))}

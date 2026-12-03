@@ -17,3 +17,6 @@ export const AWARD_QUESTIONS: AwardQ[] = [
   { key: "ndoty", code: "NDOTY", label: "New Discovery", hint: "This can be an artist, venue, vocalist, radio station, etc. You decide! Not limited to " + AWARDS_YEAR },
   { key: "tsoty", code: "TSOTY", label: "Throwback Song of the Year" },
 ];
+
+// Red of the drop in the banner. Used only on the awards pages.
+export const AWARDS_RED = "#d12626";

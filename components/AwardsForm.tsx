@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { AWARDS_YEAR, AWARDS_CLOSES, AWARDS_CLOSES_LABEL, AWARD_QUESTIONS } from "@/lib/awards";
 
-const field = "mt-2 w-full border border-white/20 bg-transparent px-3 py-2 text-white placeholder:text-white/30 focus:border-[#c6ff00] focus:outline-none";
+const field = "mt-2 w-full border border-white/20 bg-transparent px-3 py-2 text-white placeholder:text-white/30 focus:border-[#d12626] focus:outline-none";
 
 export default function AwardsForm() {
   const [email, setEmail] = useState("");
@@ -34,8 +34,8 @@ export default function AwardsForm() {
 
   return (
     <div className="max-w-xl">
-      <p className="text-xs font-bold uppercase tracking-widest text-[#c6ff00]">DropTheFire</p>
-      <h1 className="mt-1 text-2xl font-black uppercase sm:text-3xl">Music Awards {AWARDS_YEAR}</h1>
+      <img src="/awards-banner.png" alt="DropTheFire Music Awards" className="w-full" />
+      <p className="mt-3 text-xs font-bold uppercase tracking-widest text-[#d12626]">DropTheFire {AWARDS_YEAR}</p>
       <p className="mt-3 text-sm text-white/70">
         Welcome to the DropTheFire Music Awards {AWARDS_YEAR} edition! What started as an annual discussion amongst friends about their favorite Song of the Year has evolved into an official form #growingup
       </p>
@@ -47,19 +47,19 @@ export default function AwardsForm() {
 
       {closed ? <p className="mt-6 text-sm text-white/70">This form is closed.</p> : (
         <form onSubmit={submit} className="mt-6 space-y-6">
-          <label className="block text-xs font-bold uppercase tracking-widest text-white/70">Email <span className="text-[#c6ff00]">*</span>
+          <label className="block text-xs font-bold uppercase tracking-widest text-white/70">Email <span className="text-[#d12626]">*</span>
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" className={field} />
           </label>
           {AWARD_QUESTIONS.map((q) => (
             <label key={q.key} className="block text-xs font-bold uppercase tracking-widest text-white/70">
-              {q.label} - {q.code} {q.required && <span className="text-[#c6ff00]">*</span>}
+              {q.label} - {q.code} {q.required && <span className="text-[#d12626]">*</span>}
               {q.hint && <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-white/40">{q.hint}</span>}
               <input required={q.required} maxLength={300} value={answers[q.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [q.key]: e.target.value })} placeholder="Your answer" className={field} />
             </label>
           ))}
           <input tabIndex={-1} autoComplete="off" aria-hidden value={website} onChange={(e) => setWebsite(e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
           <p className="text-xs text-white/40">Privacy: your email is used only to enforce one entry per person and is never shared or sold.</p>
-          <button disabled={busy} className="bg-[#c6ff00] px-5 py-2.5 text-sm font-bold uppercase text-black disabled:opacity-50">{busy ? "Submitting…" : "Submit"}</button>
+          <button disabled={busy} className="bg-[#d12626] px-5 py-2.5 text-sm font-bold uppercase text-black disabled:opacity-50">{busy ? "Submitting…" : "Submit"}</button>
           {msg && <p className="text-sm text-red-400">{msg}</p>}
         </form>
       )}
