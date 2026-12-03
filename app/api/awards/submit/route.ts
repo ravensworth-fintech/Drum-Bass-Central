@@ -26,8 +26,7 @@ export async function POST(req: Request) {
   if (error) {
     if (error.code === "23505") return bad("That email has already submitted. Only 1 submission per email, no revisions.", 409);
     console.error("awards submit failed:", error.code, error.message, error.details, error.hint);
-    // TEMPORARY while debugging: shows the real database error on the form. Remove the "[code] message" part once it works.
-    return bad(`Could not save your entry. [${error.code ?? "no code"}] ${error.message}`, 500);
+    return bad("Could not save your entry. Try again in a moment.", 500);
   }
   return NextResponse.json({ ok: true });
 }
