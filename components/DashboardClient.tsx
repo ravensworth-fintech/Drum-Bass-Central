@@ -10,6 +10,7 @@ import { PdfExport } from "@/components/PdfExport";
 import { SourcesManager } from "@/components/SourcesManager";
 import { ShareLikes } from "@/components/ShareLikes";
 import { clearListCache } from "@/lib/list-cache";
+import { AWARDS_YEAR } from "@/lib/awards";
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -101,6 +102,17 @@ export default function DashboardClient() {
         <PdfExport />
       </Section>
 
+
+      {admin && (
+        <Section title="Music Awards" hint="Hidden form for the DropTheFire Music Awards. Share the link; only admins can see the results.">
+          <div className="flex flex-wrap items-center gap-2">
+            <button onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/awards`); }}
+              className="border border-[#c6ff00] px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#c6ff00] hover:bg-[#c6ff00] hover:text-black">Copy shareable link</button>
+            <Link href="/awards" className="border border-white/20 px-3 py-1.5 text-xs uppercase tracking-widest text-white/70 hover:text-white">Open form</Link>
+            <Link href="/awards/results" className="border border-white/20 px-3 py-1.5 text-xs uppercase tracking-widest text-white/70 hover:text-white">Results {AWARDS_YEAR}</Link>
+          </div>
+        </Section>
+      )}
       {admin && (
         <>
           <Section title="Discover" hint="Channels of artists credited on tracks you already have. Checked once a day.">
